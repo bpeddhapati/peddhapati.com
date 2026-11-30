@@ -110,7 +110,7 @@ body.on-home, body.on-home main { background:#000; }
 }
 .bar .close:hover, .back:hover { color:var(--ink); }
 
-.content { flex:1; padding:clamp(3.5rem,10vh,6.5rem) 8% 5rem; }
+.content { flex:1; padding:clamp(2.6rem,6vh,4rem) 8% 5rem; }
 .wrap { max-width:1100px; margin:0 auto; }
 h2 {
   margin:0 0 3rem;
@@ -120,10 +120,13 @@ h2 {
   letter-spacing:-.04em;
 }
 .about-page .wrap { max-width:860px; }
-.about-page h2 { font-size:clamp(2.2rem,4.6vw,3.4rem); margin-bottom:3.5rem; }
+.about-page h2, #albums h2 { font-size:clamp(2.2rem,4.6vw,3.4rem); margin-bottom:3.5rem; } /* same title size on all inner pages */
 .about { display:grid; grid-template-columns:9.5rem 1fr; gap:2.6rem 2.5rem; }
 .about .label { padding-top:.45rem; }
 .about p { margin:0; max-width:72ch; color:var(--body); font-size:1.05rem; line-height:1.85; }
+/* quiet link: reads as plain text until hovered */
+.about p a { color:inherit; text-decoration:none; border-bottom:1px solid transparent; transition:color .3s var(--ease), border-color .3s var(--ease); }
+.about p a:hover, .about p a:focus-visible { color:var(--ink); border-color:var(--ink); }
 .sub { margin:-1.6rem 0 3rem; color:var(--muted); max-width:56ch; }
 
 /* album grid: photo tiles with a frosted caption band */
@@ -178,7 +181,7 @@ footer { padding:2rem 8% calc(2.5rem + env(safe-area-inset-bottom)); border-top:
   .home .logo { width:108px; margin-top:2.5rem; }
   .bar .mark { letter-spacing:.28em; }
   .bar .close { letter-spacing:.28em; }
-  .content { padding:3rem 8% 4rem; }
+  .content { padding:2.25rem 8% 4rem; }
   h2 { margin-bottom:2.2rem; }
   .sub { margin:-1rem 0 2.2rem; }
   .about { grid-template-columns:1fr; gap:.8rem; }

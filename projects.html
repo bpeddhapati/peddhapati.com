@@ -59,7 +59,8 @@ h2 {
   letter-spacing:-.04em;
 }
 .intro { margin:-1.6rem 0 3.5rem; color:var(--body); max-width:none; font-size:1.05rem; line-height:1.85; }
-.project { margin:0 0 .4rem; font-weight:300; font-size:clamp(1.5rem,2.6vw,2rem); line-height:1.2; letter-spacing:-.02em; }
+/* page title sized to match the About page */
+h2 { font-size:clamp(2.2rem,4.6vw,3.4rem); margin-bottom:3.5rem; }
 .sub { margin:0 0 2.4rem; color:var(--muted); max-width:56ch; font-size:.95rem; }
 
 /* photo grid: same tiles as the album page */
@@ -162,8 +163,7 @@ footer { padding:2rem 8% calc(2.5rem + env(safe-area-inset-bottom)); border-top:
     <div class="content">
       <div class="wrap">
         <h2 id="ht-h">building things.</h2>
-        <p class="intro">Building and transforming things has always been a passion. Whether creating technology platforms, reimagining living spaces, or designing immersive home theaters, I enjoy bringing ideas to life.</p>
-        <h3 class="project">Home Cinema</h3>
+        <p class="intro">Building and transforming things has always been a passion. From technology platforms to living spaces and immersive home theaters, I enjoy bringing ideas to life.</p>
         <div id="gallery"></div>
         <a class="back" href="index.html">← Back</a>
       </div>
@@ -205,7 +205,7 @@ document.querySelectorAll(".yr").forEach(function (el) { el.textContent = "© " 
     { file: "16-HomeTheaterGear-GrayBG.jpg",          caption: "The Gear",                              group: "Our Current Home" },
     { file: "17-Before-n-After-NewHomeTheater.jpg",   caption: "Before and After!",                     group: "Our Current Home" },
     /* Transforming Spaces: replace the file names (and captions) below */
-    { file: "Before-n-After-OldBasement.jpg",         caption: "Previous Hom Basement",                 group: "Transforming Spaces" },
+    { file: "Before-n-After-OldBasement.jpg",         caption: "Previous Home Basement",                 group: "Transforming Spaces" },
     { file: "Before-n-After-NewHomeGarage.jpg",       caption: "Current Home Garage",                   group: "Transforming Spaces" },
     { file: "Before-n-After-NewHomeBasementBath.jpg",     caption: "Current Home Bath",                 group: "Transforming Spaces" },
     { file: "Before-n-After-NewHomeTheater.jpg",          caption: "Current Home Theater",              group: "Transforming Spaces" }
