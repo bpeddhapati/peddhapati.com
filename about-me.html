@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>About · Bhaskar Peddhapati</title>
+<meta name="description" content="About Bhaskar Peddhapati: technology leader, photographer, and home theater enthusiast in the Chicago suburbs.">
+<meta name="theme-color" content="#232323">
+<link rel="canonical" href="https://www.peddhapati.com/about-me.html">
+<link rel="icon" href="images/bp-portrait.webp">
+<link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+<!-- Link previews (LinkedIn, iMessage, WhatsApp, Slack, X) -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Bhaskar Peddhapati">
+<meta property="og:title" content="About Bhaskar Peddhapati">
+<meta property="og:description" content="About Bhaskar Peddhapati: technology leader, photographer, and home theater enthusiast in the Chicago suburbs.">
+<meta property="og:url" content="https://www.peddhapati.com/about-me.html">
+<meta property="og:image" content="https://www.peddhapati.com/images/share-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Portrait of Bhaskar Peddhapati">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="About Bhaskar Peddhapati">
+<meta name="twitter:description" content="About Bhaskar Peddhapati: technology leader, photographer, and home theater enthusiast in the Chicago suburbs.">
+<meta name="twitter:image" content="https://www.peddhapati.com/images/share-image.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@200;300;400;500;600&family=Roboto:wght@300;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="scripts/site.css">
+<script src="scripts/site.js"></script>
+<style>
+.wrap { max-width:860px; }
+.about { display:grid; grid-template-columns:9.5rem 1fr; gap:2.6rem 2.5rem; }
+.about .label { padding-top:.45rem; }
+.about p { margin:0; max-width:72ch; color:var(--body); font-size:1.05rem; line-height:1.85; }
+/* quiet link: reads as plain text until hovered */
+.about p a { color:inherit; text-decoration:none; border-bottom:1px solid transparent; transition:color .3s var(--ease), border-color .3s var(--ease); }
+.about p a:hover, .about p a:focus-visible { color:var(--ink); border-color:var(--ink); }
+@media (max-width:820px) and (orientation:portrait) {
+  .about { grid-template-columns:1fr; gap:.8rem; }
+  .about .label { padding-top:0; }
+  .about p + .label { margin-top:2.2rem; }
+}
+</style>
+</head>
+<body>
+<main>
+  <section class="page" aria-labelledby="about-h">
+    <site-header></site-header>
+    <div class="content">
+      <div class="wrap">
+        <h2 id="about-h">about me.</h2>
+        <div class="about">
+            <h3 class="label">Personal</h3>
+            <p>Married with two kids and living in the Chicago suburbs, I enjoy traveling with my family, exploring nature, and capturing life's memorable moments through photography. Building and transforming things has always been a passion of mine, from creating technology platforms and leading high-performing teams to turning unfinished spaces into welcoming living areas and immersive home theater experiences. A longtime BMW enthusiast, I have a deep appreciation for great engineering and craftsmanship. Outside of work, I value time with family, staying active, and enjoying immersive movie and music experiences in our home theater.</p>
+            <h3 class="label">Professional</h3>
+            <p>I build technology platforms and the teams that bring them to life, with a focus on data, AI, and innovation at scale. As Chief Technology Officer at Envestnet, I lead technology, engineering, and information security for a leading wealth management platform. Prior to Envestnet, I led mortgage technology at CoreLogic and held senior leadership roles across Nielsen businesses. For a more detailed overview of my experience and background, please visit my LinkedIn profile.</p>
+        </div>
+        <a class="back" href="index.html">← Back</a>
+      </div>
+    </div>
+    <site-footer></site-footer>
+  </section>
+</main>
+</body>
+</html>

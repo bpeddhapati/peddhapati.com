@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Page not found · Bhaskar Peddhapati</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#000000">
+<!-- GitHub Pages serves this page at any missing address, so every link below starts with "/" -->
+<link rel="icon" href="/images/bp-portrait.webp">
+<link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@200;300;400&display=swap" rel="stylesheet">
+<style>
+:root { --ink:#ecebe6; --muted:#8f8f89; --line:rgba(236,235,230,.42); --ease:cubic-bezier(.22,.61,.36,1); }
+* { box-sizing:border-box; }
+html, body { margin:0; background:#000; }
+body {
+  min-height:100vh; min-height:100svh;
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  padding:2rem 8%; text-align:center;
+  color:var(--ink); font-family:"Inter Tight","Helvetica Neue",Helvetica,Arial,sans-serif; font-weight:300;
+  -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale;
+  animation:rise .8s var(--ease) both;
+}
+@keyframes rise { from { opacity:0; transform:translateY(10px); } to { opacity:1; transform:none; } }
+.code { margin:0; font-size:.72rem; font-weight:400; letter-spacing:.38em; padding-left:.38em; text-transform:uppercase; color:var(--muted); }
+h1 { margin:1.4rem 0 1rem; font-weight:200; font-size:clamp(2.2rem,5vw,3.4rem); line-height:1.1; letter-spacing:-.03em; }
+p.msg { margin:0 0 2.8rem; max-width:44ch; color:#cfcec8; font-size:1.05rem; line-height:1.7; }
+nav { display:flex; flex-wrap:wrap; justify-content:center; gap:1rem 2.2rem; }
+nav a {
+  font-size:.72rem; font-weight:400; letter-spacing:.38em; text-transform:uppercase; text-decoration:none; color:inherit;
+  border-bottom:1px solid var(--line); padding-bottom:.25rem; transition:border-color .3s var(--ease);
+}
+nav a:hover, nav a:focus-visible { border-color:var(--ink); }
+:focus-visible { outline:1px solid var(--ink); outline-offset:5px; }
+.logo { width:110px; height:auto; opacity:.5; margin-top:4.5rem; }
+@media (prefers-reduced-motion: reduce) { * { transition:none !important; animation:none !important; } }
+</style>
+</head>
+<body>
+  <p class="code">404 · Page not found</p>
+  <h1>This page has wandered off.</h1>
+  <p class="msg">The address may be mistyped, or the page may have moved. Here are a few places to start instead.</p>
+  <nav aria-label="Site">
+    <a href="/">Home</a>
+    <a href="/about-me.html">About Me</a>
+    <a href="/flickr-albums.html">Photo Albums</a>
+  </nav>
+  <img class="logo" src="/images/bp-logo.png" alt="Bhaskar Peddhapati Photography logo">
+</body>
+</html>
