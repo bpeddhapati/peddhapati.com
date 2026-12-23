@@ -78,6 +78,8 @@ body.lb-open { overflow:hidden; }
   .tile .cap { padding:0 .8rem; }
   .lb .lb-desc { display:none; }
 }
+/* discourage casual saving: no dragging, and no long-press menu on iPhone and iPad */
+.tile img, .lb img { -webkit-touch-callout:none; -webkit-user-drag:none; -webkit-user-select:none; user-select:none; }
 </style>
   <script defer src="https://cloud.umami.is/script.js" data-website-id="af84176d-d68f-4768-b963-0a12d8840623"></script>
 </head>
@@ -271,6 +273,13 @@ body.lb-open { overflow:hidden; }
   lb.querySelector(".lb-prev").addEventListener("click", function () { showPhoto(current - 1); });
   lb.querySelector(".lb-next").addEventListener("click", function () { showPhoto(current + 1); });
   lb.addEventListener("click", function (e) { if (e.target === lb) closeLb(); });
+
+  /* No right-click menu or dragging on photos (links still work normally).
+     This only discourages casual saving; it can't fully prevent it. */
+  [gallery, lb].forEach(function (el) {
+    el.addEventListener("contextmenu", function (e) { if (!e.target.closest("a")) e.preventDefault(); });
+    el.addEventListener("dragstart", function (e) { e.preventDefault(); });
+  });
 
   document.addEventListener("keydown", function (e) {
     if (lb.classList.contains("open")) {
