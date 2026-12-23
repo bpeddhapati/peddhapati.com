@@ -6,7 +6,23 @@
 <title>gallery · Bhaskar Peddhapati</title>
 <meta name="description" content="Bhaskar Peddhapati: a curated gallery of my favorite photographs, from landscapes and travel to macro and night shots.">
 <meta name="theme-color" content="#232323">
+<link rel="canonical" href="https://www.peddhapati.com/gallery.html">
 <link rel="icon" href="images/bp-portrait.webp">
+<link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+<!-- Link previews (LinkedIn, iMessage, WhatsApp, Slack, X) -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Bhaskar Peddhapati">
+<meta property="og:title" content="Photo Gallery by Bhaskar Peddhapati">
+<meta property="og:description" content="A curated gallery of my favorite photographs, from landscapes and travel to macro and night shots.">
+<meta property="og:url" content="https://www.peddhapati.com/gallery.html">
+<meta property="og:image" content="https://www.peddhapati.com/images/share-gallery.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Bear Lake at sunset, Rocky Mountain National Park, Colorado">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Photo Gallery by Bhaskar Peddhapati">
+<meta name="twitter:description" content="A curated gallery of my favorite photographs, from landscapes and travel to macro and night shots.">
+<meta name="twitter:image" content="https://www.peddhapati.com/images/share-gallery.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@200;300;400;500;600&family=Roboto:wght@300;700&display=swap" rel="stylesheet">
@@ -100,7 +116,9 @@ body.lb-open { overflow:hidden; }
   /* Photos are shown in the order listed (newest first), from the folder below.
      "title" and "desc" come from the same photo on Flickr; "flickr" is the
      photo's id there (the number in its address) and adds a "View on Flickr"
-     link. "desc" and "flickr" are optional. */
+     link. "desc" and "flickr" are optional.
+     Each photo needs two copies with the same file name: one in small/ (800px
+     wide) for the tiles and one in large/ (2000px wide) for the photo viewer. */
   //ENSURE FILE NAME HAS NO SPACES
   var FOLDER = "pictures/gallery/";
   var PHOTOS = [
@@ -156,7 +174,8 @@ body.lb-open { overflow:hidden; }
 
   var gallery = document.getElementById("gallery");
   var photos = PHOTOS.map(function (p) {
-    return { src: FOLDER + encodeURIComponent(p.file), title: p.title || "", desc: p.desc || "", flickr: p.flickr || "" };
+    var name = encodeURIComponent(p.file);
+    return { small: FOLDER + "small/" + name, large: FOLDER + "large/" + name, title: p.title || "", desc: p.desc || "", flickr: p.flickr || "" };
   });
 
   var io = "IntersectionObserver" in window ? new IntersectionObserver(function (entries) {
@@ -176,10 +195,10 @@ body.lb-open { overflow:hidden; }
     var img = document.createElement("img");
     img.alt = "";
     img.decoding = "async";
-    img.setAttribute("data-src", p.src);
+    img.setAttribute("data-src", p.small);
     img.onload = function () { img.classList.add("loaded"); };
     img.onerror = function () {
-      if (window.console) console.warn("Photo not found:", p.src);
+      if (window.console) console.warn("Photo not found:", p.small);
       b.remove(); var k = photos.indexOf(p); if (k > -1) photos.splice(k, 1);
     };
     b.appendChild(img);
@@ -193,7 +212,7 @@ body.lb-open { overflow:hidden; }
       b.appendChild(cap);
     }
     b.addEventListener("click", function () { openLb(photos.indexOf(p)); });
-    if (io) io.observe(b); else img.src = p.src;
+    if (io) io.observe(b); else img.src = p.small;
     return b;
   }
 
@@ -214,7 +233,7 @@ body.lb-open { overflow:hidden; }
   function showPhoto(i) {
     current = (i + photos.length) % photos.length;
     var p = photos[current];
-    lbImg.src = p.src;
+    lbImg.src = p.large;
     lbImg.alt = p.title || "Photo " + (current + 1);
     lbTitle.textContent = p.title;
     lbDesc.textContent = p.desc;
@@ -230,7 +249,7 @@ body.lb-open { overflow:hidden; }
       a.textContent = "View on Flickr";
       lbLink.appendChild(a);
     }
-    [photos[current + 1], photos[current - 1]].forEach(function (n) { if (n) new Image().src = n.src; });
+    [photos[current + 1], photos[current - 1]].forEach(function (n) { if (n) new Image().src = n.large; });
   }
   function openLb(i) {
     if (i < 0 || !photos.length) return;
