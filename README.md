@@ -75,6 +75,21 @@ Upload changed files to the `bpeddhapati/peddhapati.com` repository. The site us
 - Don't delete the `CNAME` file in the repository. It connects the site to www.peddhapati.com.
 - `backups/` and `.DS_Store` files don't need to be uploaded.
 
+## Visitor statistics
+
+The site uses [Umami Cloud](https://cloud.umami.is) to count visits: which pages, when, where visitors came from, and their approximate location and device. Visitors are anonymous, and Umami doesn't use cookies. Sign in to Umami to see the numbers.
+
+Every `.html` page has this line just before `</head>`:
+
+```html
+<script defer src="https://cloud.umami.is/script.js" data-website-id="af84176d-d68f-4768-b963-0a12d8840623"></script>
+```
+
+- **Adding a page:** copy the same line into it, or its visits won't be counted.
+- The website ID is meant to be public. Never put an Umami password or API key in these files.
+- Ad blockers stop some visits from being counted.
+- Opening a page straight from your computer can also count as a visit.
+
 ## Domain
 
 The domain is registered at GoDaddy, and its DNS points to GitHub Pages:
