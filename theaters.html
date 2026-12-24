@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>home theaters · Bhaskar Peddhapati</title>
+<meta name="description" content="Bhaskar Peddhapati: a look inside our previous and current home theaters, from the rooms to the gear behind them.">
+<meta name="theme-color" content="#232323">
+<link rel="icon" href="images/bp-portrait.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@200;300;400;500;600&family=Roboto:wght@300;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="scripts/site.css">
+<script src="scripts/site.js"></script>
+<style>
+body.lb-open { overflow:hidden; }
+.intro { margin:-1.6rem 0 3.5rem; color:var(--body); max-width:none; font-size:1.05rem; line-height:1.85; }
+
+/* photo tiles */
+.tile { padding:0; border:0; cursor:zoom-in; width:100%; background:linear-gradient(155deg,#3a3a38 0%,#1c1c1b 100%); }
+.tile img {
+  position:absolute; inset:0; width:100%; height:100%; object-fit:cover;
+  opacity:0; transition:opacity .8s var(--ease), transform 1.2s var(--ease);
+}
+.tile img.loaded { opacity:1; }
+.tile:hover img, .tile:focus-visible img { transform:scale(1.05); }
+.tile .cap { padding:0 1.4rem; }
+
+/* section labels: previous home / current home */
+.group { margin:0 0 1.25rem; }
+.grid + .group { margin-top:3.5rem; }
+
+/* lightbox */
+.lb {
+  position:fixed; inset:0; z-index:50;
+  display:flex; align-items:center; justify-content:center;
+  background:rgba(12,12,12,.96);
+  opacity:0; visibility:hidden; transition:opacity .35s var(--ease), visibility .35s;
+}
+.lb.open { opacity:1; visibility:visible; }
+.lb figure { margin:0; display:flex; flex-direction:column; align-items:center; gap:.9rem; max-width:92vw; }
+.lb img { display:block; max-width:92vw; max-height:74vh; max-height:74svh; width:auto; height:auto; object-fit:contain; box-shadow:0 10px 40px rgba(0,0,0,.6); }
+.lb figcaption { display:flex; flex-direction:column; align-items:center; gap:.55rem; text-align:center; max-width:min(52rem, 92vw); }
+.lb .lb-title { font-size:.72rem; font-weight:400; letter-spacing:.38em; text-transform:uppercase; color:var(--ink); }
+.lb .lb-desc { margin:0; font-size:.9rem; font-weight:300; line-height:1.6; color:var(--muted); }
+.lb .lb-meta { font-size:.66rem; font-weight:400; letter-spacing:.3em; text-transform:uppercase; color:var(--muted); }
+.lb button {
+  position:absolute; background:none; border:0; color:var(--muted); cursor:pointer;
+  font-family:var(--sans); transition:color .3s var(--ease);
+}
+.lb button:hover { color:var(--ink); }
+.lb .lb-close { top:1.6rem; right:8%; font-size:.72rem; font-weight:400; letter-spacing:.38em; text-transform:uppercase; padding:.5rem 0; }
+.lb .lb-prev, .lb .lb-next { top:50%; transform:translateY(-50%); font-size:2.2rem; font-weight:200; padding:1rem 1.4rem; line-height:1; }
+.lb .lb-prev { left:1%; }
+.lb .lb-next { right:1%; }
+
+@media (max-width:820px) and (orientation:portrait) {
+  h2 { margin-bottom:2.2rem; }
+  .intro { margin:-1rem 0 2.6rem; }
+  .lb .lb-prev, .lb .lb-next { top:auto; bottom:2rem; transform:none; }
+  .lb figure { margin-bottom:3.5rem; }
+}
+@media (max-width:560px) { .group { text-align:center; } }
+@media (orientation:landscape) and (max-height:480px) { .tile .cap { padding:0 .8rem; } .lb .lb-desc { display:none; } }
+/* discourage casual saving: no dragging, and no long-press menu on iPhone and iPad */
+.tile img, .lb img { -webkit-touch-callout:none; -webkit-user-drag:none; -webkit-user-select:none; user-select:none; }
+</style>
+  <script defer src="https://cloud.umami.is/script.js" data-website-id="af84176d-d68f-4768-b963-0a12d8840623"></script>
+</head>
+<body>
+<main>
+  <section class="page" aria-labelledby="ht-h">
+    <site-header></site-header>
+    <div class="content">
+      <div class="wrap">
+        <h2 id="ht-h">home theaters.</h2>
+        <p class="intro">Two home theaters, designed around our love of movies and music. Here is a look at our previous theater and the one we enjoy today, from the rooms themselves to the gear behind them.</p>
+        <div id="gallery"></div>
+        <a class="back" href="index.html">← Back</a>
+      </div>
+    </div>
+    <site-footer></site-footer>
+  </section>
+</main>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Photo viewer" aria-hidden="true">
+  <button class="lb-close" type="button">Close&nbsp;&nbsp;×</button>
+  <button class="lb-prev" type="button" aria-label="Previous photo">‹</button>
+  <figure>
+    <img id="lb-img" alt="">
+    <figcaption>
+      <span class="lb-title" id="lb-title"></span>
+      <p class="lb-desc" id="lb-desc"></p>
+      <span class="lb-meta" id="lb-count"></span>
+    </figcaption>
+  </figure>
+  <button class="lb-next" type="button" aria-label="Next photo">›</button>
+</div>
+
+<script>
+(function () {
+  /* Photos are shown in the order listed, from the folder below.
+     "caption", "desc" and "group" are optional; consecutive photos with the same
+     group are shown together under that heading. */
+  //ENSURE FILE NAME HAS NO SPACES
+  var FOLDER = "pictures/home-theater/";  
+  var PHOTOS = [
+    { file: "2-DSC_4882-Edited.jpg",                  caption: "Welcome to Our Theater!",               group: "Our Previous Home Theater",
+      desc: "The custom made sliding frosted-glass door to our previous theater, with house rules on the wall." },
+    { file: "3-DSC_8576-Edited.jpg",                  caption: "Showtime!",                             group: "Our Previous Home Theater",
+      desc: "Lights down, and our just-for-fun Peddhapati Films intro fills the 120-inch screen." },
+    { file: "4-DSC_8573-Edited.jpg",                  caption: "Lights Up!",                            group: "Our Previous Home Theater",
+      desc: "A cozy sectional up front for family cuddles, and leather recliners on the riser for those who like a seat of their own. The textured white wall behind adds the finishing touch." },
+    { file: "5-HomeTheaterGear-OldHome-GrayBG.jpg",   caption: "The Gear",                              group: "Our Previous Home Theater",
+      desc: "The tech behind the big picture and the bigger sound: an Epson projector, a Yamaha receiver, and Bowers & Wilkins speakers in 7.1." },
+    { file: "DSC_8600-Edited.jpg",                    caption: "New Theater: 4K HDR & Dolby Atmos",     group: "Our Current Home Theater",
+      desc: "The entrance to our current theater, built for 4K HDR and Dolby Atmos." },
+    { file: "12-DSC_7633-Edited.jpg",                 caption: "Showtime!",                             group: "Our Current Home Theater",
+      desc: "Peddhapati Films returns, this time on a 135-inch screen." },
+    { file: "13-DSC_7612-Edited.jpg",                 caption: "Lights Up!",                            group: "Our Current Home Theater",
+      desc: "Three rows in the making: a cozy sectional up front for family cuddles, recliners in the middle for solo seating, and a waterfall counter in back, with bar seating to come." },
+    { file: "13.1-DSC_7615-Edited.jpg",               caption: "Front and center!",                     group: "Our Current Home Theater",
+      desc: "Acoustically treated walls keep the sound clean, wood slats add warmth, and ceiling speakers bring it in from above." },
+    { file: "13.2-DSC_7607-Edited.jpg",               caption: "Screen Wall",                           group: "Our Current Home Theater",
+      desc: "The 135-inch screen on a black wall, so all you notice is the picture." },
+    { file: "14-DSC_7670-Edited.jpg",                 caption: "Best Row",                              group: "Our Current Home Theater",
+      desc: "The most used seats in the room: leather recliners with lit cup holders, and the audio and video calibrated to this very row" },
+    { file: "15-HomeTheaterRack.jpg",                 caption: "The Equipment Rack",                    group: "Our Current Home Theater",
+      desc: "The equipment rack three ways: door closed, wiring from behind, and door open." },
+    { file: "16-HomeTheaterGear-GrayBG.jpg",          caption: "The Gear",                              group: "Our Current Home Theater",
+      desc: "An Epson 4K projector, a Marantz receiver, and MartinLogan, ELAC, and SVS speakers in a 5.2.4 Dolby Atmos setup." }
+  ];
+
+  var gallery = document.getElementById("gallery");
+  var photos = PHOTOS.map(function (p) {
+    return { src: FOLDER + encodeURIComponent(p.file), caption: p.caption || "", desc: p.desc || "", group: p.group || "" };
+  });
+
+  var io = "IntersectionObserver" in window ? new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      var img = e.target.querySelector("img");
+      img.src = img.getAttribute("data-src");
+      io.unobserve(e.target);
+    });
+  }, { rootMargin: "300px" }) : null;
+
+  function makeTile(p) {
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "tile";
+    b.setAttribute("aria-label", p.caption ? "View photo: " + p.caption : "View photo");
+    var img = document.createElement("img");
+    img.alt = "";
+    img.decoding = "async";
+    img.setAttribute("data-src", p.src);
+    img.onload = function () { img.classList.add("loaded"); };
+    img.onerror = function () {
+      if (window.console) console.warn("Photo not found:", p.src);
+      b.remove(); var k = photos.indexOf(p); if (k > -1) photos.splice(k, 1);
+    };
+    b.appendChild(img);
+    if (p.caption) {
+      var cap = document.createElement("span");
+      cap.className = "cap";
+      var name = document.createElement("span");
+      name.className = "name";
+      name.textContent = p.caption;
+      cap.appendChild(name);
+      b.appendChild(cap);
+    }
+    b.addEventListener("click", function () { openLb(photos.indexOf(p)); });
+    if (io) io.observe(b); else img.src = p.src;
+    return b;
+  }
+
+  function render() {
+    var grid = null, group = null;
+    photos.forEach(function (p) {
+      if (!grid || p.group !== group) {
+        group = p.group;
+        if (group) {
+          var h = document.createElement("h3");
+          h.className = "label group";
+          h.textContent = group;
+          gallery.appendChild(h);
+        }
+        grid = document.createElement("div");
+        grid.className = "grid";
+        gallery.appendChild(grid);
+      }
+      grid.appendChild(makeTile(p));
+    });
+  }
+
+  render();
+
+  /* ---------- lightbox ---------- */
+  var lb = document.getElementById("lb");
+  var lbImg = document.getElementById("lb-img");
+  var lbTitle = document.getElementById("lb-title");
+  var lbDesc = document.getElementById("lb-desc");
+  var lbCount = document.getElementById("lb-count");
+  var current = 0, lastFocus = null;
+
+  function showPhoto(i) {
+    current = (i + photos.length) % photos.length;
+    var p = photos[current];
+    lbImg.src = p.src;
+    lbImg.alt = p.caption || "Home theater photo " + (current + 1);
+    lbTitle.textContent = p.caption;
+    lbDesc.textContent = p.desc;
+    lbDesc.hidden = !p.desc;
+    lbCount.textContent = (current + 1) + " / " + photos.length;
+    [photos[current + 1], photos[current - 1]].forEach(function (n) { if (n) new Image().src = n.src; });
+  }
+  function openLb(i) {
+    if (i < 0 || !photos.length) return;
+    lastFocus = document.activeElement;
+    showPhoto(i);
+    lb.classList.add("open");
+    lb.setAttribute("aria-hidden", "false");
+    document.body.classList.add("lb-open");
+    lb.querySelector(".lb-close").focus();
+  }
+  function closeLb() {
+    lb.classList.remove("open");
+    lb.setAttribute("aria-hidden", "true");
+    document.body.classList.remove("lb-open");
+    if (lastFocus) lastFocus.focus();
+  }
+
+  lb.querySelector(".lb-close").addEventListener("click", closeLb);
+  lb.querySelector(".lb-prev").addEventListener("click", function () { showPhoto(current - 1); });
+  lb.querySelector(".lb-next").addEventListener("click", function () { showPhoto(current + 1); });
+  lb.addEventListener("click", function (e) { if (e.target === lb) closeLb(); });
+
+  /* No right-click menu or dragging on photos (links still work normally).
+     This only discourages casual saving; it can't fully prevent it. */
+  [gallery, lb].forEach(function (el) {
+    el.addEventListener("contextmenu", function (e) { if (!e.target.closest("a")) e.preventDefault(); });
+    el.addEventListener("dragstart", function (e) { e.preventDefault(); });
+  });
+
+  document.addEventListener("keydown", function (e) {
+    if (lb.classList.contains("open")) {
+      if (e.key === "Escape") closeLb();
+      else if (e.key === "ArrowRight") showPhoto(current + 1);
+      else if (e.key === "ArrowLeft") showPhoto(current - 1);
+    }
+  });
+
+  /* swipe on touch screens */
+  var x0 = null;
+  lb.addEventListener("touchstart", function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+  lb.addEventListener("touchend", function (e) {
+    if (x0 === null) return;
+    var dx = e.changedTouches[0].clientX - x0;
+    if (Math.abs(dx) > 50) showPhoto(current + (dx < 0 ? 1 : -1));
+    x0 = null;
+  });
+})();
+</script>
+</body>
+</html>
