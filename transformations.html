@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>transforming spaces · Bhaskar Peddhapati</title>
+<meta name="description" content="Bhaskar Peddhapati: before and after photos of the spaces we've transformed at home, including a basement, a garage, a bath, and a home theater.">
+<meta name="theme-color" content="#232323">
+<link rel="icon" href="images/bp-portrait.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@200;300;400;500;600&family=Roboto:wght@300;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="scripts/site.css">
+<script src="scripts/site.js"></script>
+<style>
+body.lb-open { overflow:hidden; }
+.intro { margin:-1.6rem 0 1.6rem; color:var(--body); max-width:none; font-size:1.05rem; line-height:1.85; }
+
+/* how to use the sliders */
+.hint { display:flex; align-items:center; gap:.9rem; margin:0 0 3rem; color:var(--muted); font-size:.95rem; line-height:1.6; }
+.hint svg { flex:none; width:2rem; height:2rem; padding:.45rem; border:1px solid var(--line); border-radius:50%; color:var(--ink); }
+
+/* photo tiles: two across, so there is room to slide */
+.grid { grid-template-columns:repeat(2,calc(40% - .65rem)); gap:1.79rem; justify-content:center; }
+@media (max-width:760px) { .grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:1.15rem; } }
+.tile { background:linear-gradient(155deg,#3a3a38 0%,#1c1c1b 100%); }
+/* darker behind the title, so it reads clearly on bright rooms */
+.tile::after { content:""; position:absolute; inset:55% 0 0; z-index:1; pointer-events:none; background:linear-gradient(transparent, rgba(0,0,0,.55) 55%); }
+.tile .cap { width:100%; height:15%; min-height:2.6rem; border:0; margin:0; cursor:zoom-in; }
+
+/* before and after slider: --p is how much of the Before photo shows, from the left */
+.ba { --p:50%; position:relative; overflow:hidden; cursor:ew-resize; touch-action:pan-y; -webkit-user-select:none; user-select:none; }
+.ba .layer { position:absolute; inset:0; }
+.ba .before { clip-path:inset(0 calc(100% - var(--p)) 0 0); }
+.ba img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; -webkit-touch-callout:none; -webkit-user-drag:none; }
+.ba .tag {
+  position:absolute; top:.9rem; padding:.2rem .5rem .2rem .7rem; background:rgba(0,0,0,.55); color:#fff;
+  font-size:.62rem; font-weight:400; line-height:1.6; letter-spacing:.24em; text-transform:uppercase;
+}
+.ba .before .tag { left:.9rem; }
+.ba .after .tag { right:.9rem; }
+.ba .line { position:absolute; top:0; bottom:0; left:var(--p); width:2px; margin-left:-1px; background:#fff; box-shadow:0 0 10px rgba(0,0,0,.45); }
+.ba .handle {
+  position:absolute; top:50%; left:50%; width:2.6rem; height:2.6rem; margin:-1.3rem 0 0 -1.3rem; border-radius:50%;
+  display:flex; align-items:center; justify-content:center; background:rgba(30,30,30,.72); border:2px solid #fff; color:#fff;
+}
+.ba .handle svg { width:1.2rem; height:1.2rem; }
+.ba .handle:focus-visible { outline:2px solid #fff; outline-offset:4px; }
+
+/* photo viewer */
+.lb {
+  position:fixed; inset:0; z-index:50;
+  display:flex; align-items:center; justify-content:center;
+  background:rgba(12,12,12,.96);
+  opacity:0; visibility:hidden; transition:opacity .35s var(--ease), visibility .35s;
+}
+.lb.open { opacity:1; visibility:visible; }
+.lb figure { margin:0; display:flex; flex-direction:column; align-items:center; gap:.9rem; max-width:92vw; }
+.lb .ba { width:min(92vw, calc(74vh * 16 / 9)); width:min(92vw, calc(74svh * 16 / 9)); aspect-ratio:16 / 9; box-shadow:0 10px 40px rgba(0,0,0,.6); }
+.lb figcaption { display:flex; flex-direction:column; align-items:center; gap:.55rem; text-align:center; max-width:min(52rem, 92vw); }
+.lb .lb-title { font-size:.72rem; font-weight:400; letter-spacing:.38em; text-transform:uppercase; color:var(--ink); }
+.lb .lb-desc { margin:0; font-size:.9rem; font-weight:300; line-height:1.6; color:var(--muted); }
+.lb .lb-meta { font-size:.66rem; font-weight:400; letter-spacing:.3em; text-transform:uppercase; color:var(--muted); }
+.lb button {
+  position:absolute; background:none; border:0; color:var(--muted); cursor:pointer;
+  font-family:var(--sans); transition:color .3s var(--ease);
+}
+.lb button:hover { color:var(--ink); }
+.lb .lb-close { top:1.6rem; right:8%; font-size:.72rem; font-weight:400; letter-spacing:.38em; text-transform:uppercase; padding:.5rem 0; }
+.lb .lb-prev, .lb .lb-next { top:50%; transform:translateY(-50%); font-size:2.2rem; font-weight:200; padding:1rem 1.4rem; line-height:1; }
+.lb .lb-prev { left:1%; }
+.lb .lb-next { right:1%; }
+
+@media (max-width:820px) and (orientation:portrait) {
+  h2 { margin-bottom:2.2rem; }
+  .intro { margin:-1rem 0 1.4rem; }
+  .hint { margin-bottom:2.2rem; }
+  .lb .lb-prev, .lb .lb-next { top:auto; bottom:2rem; transform:none; }
+  .lb figure { margin-bottom:3.5rem; }
+}
+@media (max-width:560px) { .grid { grid-template-columns:minmax(0,1fr); gap:1.43rem; } }
+@media (orientation:landscape) and (max-height:480px) { .lb .lb-desc { display:none; } }
+</style>
+  <script defer src="https://cloud.umami.is/script.js" data-website-id="af84176d-d68f-4768-b963-0a12d8840623"></script>
+</head>
+<body>
+<main>
+  <section class="page" aria-labelledby="ts-h">
+    <site-header></site-header>
+    <div class="content">
+      <div class="wrap">
+        <h2 id="ts-h">transforming spaces.</h2>
+        <p class="intro">Every finished room started out as something else. Here are four spaces we've transformed across two homes, from bare concrete and open framing to places made for family, friends, and movie nights.</p>
+        <p class="hint">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg>
+          <span>Drag the line left or right to compare before and after. Select a photo to see it larger, with the story behind it.</span>
+        </p>
+        <div id="gallery"><div class="grid" id="grid"></div></div>
+        <a class="back" href="index.html">← Back</a>
+      </div>
+    </div>
+    <site-footer></site-footer>
+  </section>
+</main>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Photo viewer" aria-hidden="true">
+  <button class="lb-close" type="button">Close&nbsp;&nbsp;×</button>
+  <button class="lb-prev" type="button" aria-label="Previous photo">‹</button>
+  <figure>
+    <div class="ba" id="lb-ba"></div>
+    <figcaption>
+      <span class="lb-title" id="lb-title"></span>
+      <p class="lb-desc" id="lb-desc"></p>
+      <span class="lb-meta" id="lb-count"></span>
+    </figcaption>
+  </figure>
+  <button class="lb-next" type="button" aria-label="Next photo">›</button>
+</div>
+
+<script>
+(function () {
+  /* Spaces are shown in the order listed. Each one needs a "before" and an
+     "after" photo, both 16:9, in small/ (for the tiles) and large/ (for the photo
+     viewer). File names are the original photo's name plus the width in pixels. */
+  //ENSURE FILE NAME HAS NO SPACES
+  var FOLDER = "pictures/before-after/";
+  var SPACES = [
+    { before: { small: "OldBasementBefore-DSC_0980-Edited-1400px.jpg", large: "OldBasementBefore-DSC_0980-Edited-3600px.jpg" },
+      after:  { small: "OldBasementAfter-DSC_6336-Edited-1400px.jpg", large: "OldBasementAfter-DSC_6336-Edited-3600px.jpg" },
+      caption: "Room for Fun!",
+      desc: "Our previous home's basement, from exposed joists and bare concrete to a place for family and friends, with table tennis, a comfy sofa, and a home theater." },
+    { before: { small: "NewGarageBefore-DSC_6881-Edited-1400px.jpg", large: "NewGarageBefore-DSC_6881-Edited-3600px.jpg" },
+      after:  { small: "NewGarageAfter-DSC_6989-Edited-1400px.jpg", large: "NewGarageAfter-DSC_6989-Edited-3600px.jpg" },
+      caption: "Bimmer Parking Only!",
+      desc: "Our garage, from stained concrete and wire shelves to a fresh floor, new cabinets, a place for everything, and a nod to BMW M." },
+    { before: { small: "NewBathBefore-DSC_6878-1400px.jpg", large: "NewBathBefore-DSC_6878-2660px.jpg" },
+      after:  { small: "NewBathAfter-DSC_7594-Edited-1400px.jpg", large: "NewBathAfter-DSC_7594-Edited-3600px.jpg" },
+      caption: "From Studs to Spa!",
+      desc: "Our basement bath, from open framing to a walk-in shower with a pebble floor and warm brass-toned fixtures." },
+    { before: { small: "NewTheaterBefore-IMG_3029-1400px.jpg", large: "NewTheaterBefore-IMG_3029-3600px.jpg" },
+      after:  { small: "NewTheaterAfter-DSC_7613-Edited-1400px.jpg", large: "NewTheaterAfter-DSC_7613-Edited-3600px.jpg" },
+      caption: "From Concrete to Cinema!",
+      desc: "Our home theater, from an unfinished basement with bare concrete floors to a room made for movie nights." }
+  ];
+
+  var ARROWS = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg>';
+  var still = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* ---------- one before and after slider ---------- */
+  function makeSlider(el, jumpOnPress) {
+    var pos = 50, frame = 0, pressed = false, startX = 0;
+    el.innerHTML =
+      '<span class="layer after"><img alt=""><span class="tag">After</span></span>' +
+      '<span class="layer before"><img alt=""><span class="tag">Before</span></span>' +
+      '<span class="line"><span class="handle" role="slider" tabindex="0" aria-valuemin="0" aria-valuemax="100">' + ARROWS + '</span></span>';
+    var imgAfter = el.querySelector(".after img"), imgBefore = el.querySelector(".before img");
+    var handle = el.querySelector(".handle");
+    var api = { dragged: false };
+
+    api.set = function (p) {
+      pos = Math.max(0, Math.min(100, p));
+      el.style.setProperty("--p", pos + "%");
+      handle.setAttribute("aria-valuenow", Math.round(pos));
+      handle.setAttribute("aria-valuetext", Math.round(pos) + "% before");
+    };
+    api.stop = function () { cancelAnimationFrame(frame); frame = 0; };
+    api.load = function (s, size) {
+      imgBefore.src = FOLDER + size + "/" + encodeURIComponent(s.before[size]);
+      imgAfter.src = FOLDER + size + "/" + encodeURIComponent(s.after[size]);
+      imgBefore.alt = s.caption + " Before";
+      imgAfter.alt = s.caption + " After";
+      handle.setAttribute("aria-label", "Compare before and after: " + s.caption);
+      return Promise.all([imgBefore, imgAfter].map(function (i) { return i.decode().catch(function () {}); }));
+    };
+    /* plays once: all Before, sweep to all After, then rest in the middle */
+    api.play = function () {
+      if (still) return;
+      api.stop();
+      var STEPS = [[100, 100, 700], [100, 0, 2200], [0, 0, 700], [0, 50, 1200]], n = 0, t0 = null;
+      function tick(now) {
+        if (t0 === null) t0 = now;
+        var s = STEPS[n], t = Math.min(1, (now - t0) / s[2]);
+        var e = t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+        api.set(s[0] + (s[1] - s[0]) * e);
+        if (t === 1) { n++; t0 = now; }
+        frame = n < STEPS.length ? requestAnimationFrame(tick) : 0;
+      }
+      frame = requestAnimationFrame(tick);
+    };
+
+    function follow(e) { var r = el.getBoundingClientRect(); api.set((e.clientX - r.left) / r.width * 100); }
+    el.addEventListener("pointerdown", function (e) {
+      if (e.button) return;
+      pressed = true; startX = e.clientX; api.dragged = false;
+      if (jumpOnPress) { api.stop(); api.touched = true; follow(e); }
+    });
+    el.addEventListener("pointermove", function (e) {
+      if (!pressed) return;
+      if (!api.dragged) {
+        if (Math.abs(e.clientX - startX) < 5) return;
+        api.dragged = api.touched = true; api.stop();
+        try { el.setPointerCapture(e.pointerId); } catch (err) {}
+      }
+      follow(e);
+    });
+    ["pointerup", "pointercancel"].forEach(function (n) { window.addEventListener(n, function () { pressed = false; }); });
+    handle.addEventListener("keydown", function (e) {
+      var to = { ArrowLeft: pos - 5, ArrowRight: pos + 5, Home: 0, End: 100 }[e.key];
+      if (to === undefined) return;
+      e.preventDefault(); e.stopPropagation(); api.stop(); api.touched = true; api.set(to);
+    });
+    api.set(50);
+    return api;
+  }
+
+  /* ---------- tiles ---------- */
+  var queue = [], waiting = false;
+  function playNext() {                       /* start them one after another, not all at once */
+    if (waiting || !queue.length) return;
+    waiting = true;
+    queue.sort(function (a, b) { return a.order - b.order; });   /* left to right */
+    var s = queue.shift();
+    if (!s.touched) s.play();
+    setTimeout(function () { waiting = false; playNext(); }, 900);
+  }
+
+  var ready = Promise.resolve();              /* wait for earlier photos to load first */
+  SPACES.forEach(function (space, i) {
+    var tile = document.createElement("div");
+    tile.className = "tile ba";
+    var slider = makeSlider(tile, false);
+    slider.order = i;
+    if (!still) slider.set(100);
+    var cap = document.createElement("button");
+    cap.type = "button"; cap.className = "cap";
+    cap.setAttribute("aria-label", "View larger: " + space.caption);
+    var name = document.createElement("span");
+    name.className = "name"; name.textContent = space.caption;
+    cap.appendChild(name); tile.appendChild(cap);
+    tile.addEventListener("click", function () {
+      if (slider.dragged) { slider.dragged = false; return; }
+      openLb(i);
+    });
+    document.getElementById("grid").appendChild(tile);
+
+    var loaded = slider.load(space, "small");
+    ready = ready.then(function () { return loaded; }).then(function () {
+      if (!("IntersectionObserver" in window)) { queue.push(slider); setTimeout(playNext, 150); return; }
+      new IntersectionObserver(function (entries, io) {
+        if (!entries[0].isIntersecting) return;
+        io.disconnect(); queue.push(slider); setTimeout(playNext, 150);
+      }, { threshold: .4 }).observe(tile);
+    });
+  });
+
+  /* ---------- photo viewer ---------- */
+  var gallery = document.getElementById("gallery");
+  var lb = document.getElementById("lb");
+  var big = makeSlider(document.getElementById("lb-ba"), true);
+  var current = 0, lastFocus = null, played = {};
+
+  function show(i) {
+    current = (i + SPACES.length) % SPACES.length;
+    var s = SPACES[current], mine = current;
+    big.stop(); big.touched = false;
+    big.set(played[mine] || still ? 50 : 100);
+    document.getElementById("lb-title").textContent = s.caption;
+    document.getElementById("lb-desc").textContent = s.desc;
+    document.getElementById("lb-count").textContent = (current + 1) + " / " + SPACES.length;
+    big.load(s, "large").then(function () {
+      if (mine !== current || played[mine] || big.touched || !lb.classList.contains("open")) return;
+      played[mine] = true; big.play();
+    });
+  }
+  function openLb(i) {
+    lastFocus = document.activeElement;
+    lb.classList.add("open");
+    lb.setAttribute("aria-hidden", "false");
+    document.body.classList.add("lb-open");
+    show(i);
+    lb.querySelector(".lb-close").focus();
+  }
+  function closeLb() {
+    big.stop();
+    lb.classList.remove("open");
+    lb.setAttribute("aria-hidden", "true");
+    document.body.classList.remove("lb-open");
+    if (lastFocus) lastFocus.focus();
+  }
+  lb.querySelector(".lb-close").addEventListener("click", closeLb);
+  lb.querySelector(".lb-prev").addEventListener("click", function () { show(current - 1); });
+  lb.querySelector(".lb-next").addEventListener("click", function () { show(current + 1); });
+  lb.addEventListener("click", function (e) { if (e.target === lb && !big.dragged) closeLb(); big.dragged = false; });
+
+  /* No right-click menu or dragging on photos (links still work normally).
+     This only discourages casual saving; it can't fully prevent it. */
+  [gallery, lb].forEach(function (el) {
+    el.addEventListener("contextmenu", function (e) { if (!e.target.closest("a")) e.preventDefault(); });
+    el.addEventListener("dragstart", function (e) { e.preventDefault(); });
+  });
+
+  document.addEventListener("keydown", function (e) {
+    if (!lb.classList.contains("open")) return;
+    if (e.key === "Escape") closeLb();
+    else if (e.key === "ArrowRight") show(current + 1);
+    else if (e.key === "ArrowLeft") show(current - 1);
+  });
+})();
+</script>
+</body>
+</html>
