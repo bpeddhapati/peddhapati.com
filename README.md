@@ -13,7 +13,7 @@ Plain HTML, CSS and JavaScript, hosted on GitHub Pages. There is nothing to inst
 | `flickr-albums.html` | `/flickr-albums.html` | Photo albums; each tile opens an album on Flickr |
 | `gallery.html` | `/gallery.html` | Favorite photos, with a photo viewer and links to Flickr |
 | `theaters.html` | `/theaters.html` | "home theaters": photos of the previous and current home theaters, with a photo viewer. Not linked from any other page yet |
-| `transformations.html` | `/transformations.html` | "transforming spaces": before-and-after sliders of four renovated rooms, with a larger view. Not linked from any other page yet |
+| `transformations.html` | `/transformations.html` | "transforming spaces": before-and-after sliders of four renovated rooms, with a larger view. Linked from About Me |
 | `404.html` | any missing address | "Page not found" page, shown automatically by GitHub Pages |
 
 ## Shared files
